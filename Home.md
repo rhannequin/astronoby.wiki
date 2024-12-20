@@ -1,0 +1,1 @@
+The user-friendly documentation of Astronoby will move to this Wiki in a near future.
