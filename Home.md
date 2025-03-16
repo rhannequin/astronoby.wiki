@@ -1,1 +1,56 @@
-The user-friendly documentation of Astronoby will move to this Wiki in a near future.
+## Quick Start
+
+### Download an ephemeris
+
+You only need to run this once, it will download and store an ephemeris on your file system.
+
+```rb
+Ephem::IO::Download.call(name: "de421.bsp", target: "tmp/de421.bsp")
+```
+
+You can learn more about ephemerides on the [Ephem page](https://github.com/rhannequin/astronoby/wiki/Ephem).
+
+### Load an ephemeris
+
+```rb
+ephem = Astronoby::Ephem.load("tmp/de421.bsp")
+```
+
+### Define a time and create an `Instant` object from it
+
+```rb
+time = Time.utc(2025, 6, 19, 12, 0, 0)
+instant = Astronoby::Instant.from_time(time)
+```
+
+### Instantiate a Solar System body's object
+
+```rb
+jupiter = Astronoby::Jupiter.new(instant: instant, ephem: ephem)
+```
+
+### Define an observer from geographic coordinates
+
+```rb
+observer = Astronoby::Observer.new(
+  latitude: Astronoby::Angle.from_degrees(48.83661378408946),
+  longitude: Astronoby::Angle.from_degrees(2.3366748126024466),
+  elevation: Astronoby::Distance.from_meters(65)
+)
+```
+
+### Compute the topocentric position of the body as seen from the observer
+
+```rb
+topocentric = observer.observe(jupiter)
+```
+
+### Get the horizontal coordinates from the position
+
+```rb
+topocentric.horizontal.azimuth.str(:dms)
+# => "+175° 34′ 28.2724″"
+
+topocentric.horizontal.altitude.str(:dms)
+# => "+64° 22′ 58.1084″"
+```
