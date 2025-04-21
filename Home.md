@@ -29,6 +29,8 @@ instant = Astronoby::Instant.from_time(time)
 jupiter = Astronoby::Jupiter.new(instant: instant, ephem: ephem)
 ```
 
+You can learn more about planets and bodies on the [Celestial Bodies page](https://github.com/rhannequin/astronoby/wiki/Celestial-Bodies).
+
 ### Define an observer from geographic coordinates
 
 ```rb
