@@ -60,3 +60,5 @@ topocentric.horizontal.azimuth.str(:dms)
 topocentric.horizontal.altitude.str(:dms)
 # => "+64° 22′ 58.1084″"
 ```
+
+You can learn more about coordinates on the [Coordinates page](https://github.com/rhannequin/astronoby/wiki/Coordinates).
