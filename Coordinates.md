@@ -94,3 +94,35 @@ ecliptic.longitude.str(:dms)
 Horizontal coordinates are the most observer-centered and human intuitive coordinates, they measure where an object is in the sky as seen from an observer on Earth as "up and down" and "left and right".
 
 In Astronoby, they can only be computed from a [topocentric position](https://github.com/rhannequin/astronoby/wiki/Reference-Frames#topocentric).
+
+They have two main angular attributes:
+
+### Altitude
+
+The angle between the object and the observer's local horizon.
+
+```rb
+ephem = Astronoby::Ephem.load("inpop19a.bsp")
+time = Time.utc(1962, 7, 24)
+instant = Astronoby::Instant.from_time(time)
+
+observer = Astronoby::Observer.new(
+  latitude: Astronoby::Angle.from_degrees(42),
+  longitude: Astronoby::Angle.from_degrees(2)
+)
+
+saturn = Astronoby::Saturn.new(ephem: ephem, instant: instant)
+horizontal = saturn.observed_by(observer).horizontal
+
+horizontal.altitude.str(:dms)
+# => "+28° 46′ 39.5994″"
+```
+
+### Azimuth
+
+The angle of the object around the horizon from the north and increasing eastward.
+
+```rb
+horizontal.azimuth.str(:dms)
+# => "+171° 19′ 50.5798″"
+```
