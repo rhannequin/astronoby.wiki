@@ -47,6 +47,8 @@ You can learn more about angles on the [Angle page](https://github.com/rhannequi
 topocentric = observer.observe(jupiter)
 ```
 
+You can learn more about reference frames and positions on the [Reference Frames page](https://github.com/rhannequin/astronoby/wiki/Reference-Frames).
+
 ### Get the horizontal coordinates from the position
 
 ```rb
