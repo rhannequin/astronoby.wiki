@@ -23,6 +23,8 @@ time = Time.utc(2025, 6, 19, 12, 0, 0)
 instant = Astronoby::Instant.from_time(time)
 ```
 
+You can learn more about time scales on the [Instant page](https://github.com/rhannequin/astronoby/wiki/Instant).
+
 ### Instantiate a Solar System body's object
 
 ```rb
