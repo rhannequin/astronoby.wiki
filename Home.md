@@ -64,3 +64,29 @@ topocentric.horizontal.altitude.str(:dms)
 ```
 
 You can learn more about coordinates on the [Coordinates page](https://github.com/rhannequin/astronoby/wiki/Coordinates).
+
+### Get the rising, transit and setting times between two times
+
+```rb
+calculator = Astronoby::RiseTransitSetCalculator.new(
+  body: Astronoby::Jupiter,
+  observer: observer,
+  ephem: ephem
+)
+
+events = calculator.events_between(
+  Time.utc(2025, 5, 1),
+  Time.utc(2025, 5, 3),
+)
+
+events.rising_times
+# => [2025-05-01 06:35:35 UTC, 2025-05-02 06:32:26 UTC]
+
+events.transit_times
+# => [2025-05-01 14:34:34 UTC, 2025-05-02 14:31:31 UTC]
+
+events.setting_times
+# => [2025-05-01 22:33:37 UTC, 2025-05-02 22:30:39 UTC]
+```
+
+You can learn more about this calculator on the [Rise, transit and setting times page](https://github.com/rhannequin/astronoby/wiki/Rise,-transit-and-set-times).
