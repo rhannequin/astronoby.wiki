@@ -33,6 +33,8 @@ calculator = Astronoby::TwilightCalculator.new(
 )
 ```
 
+You can learn more about observers on the [Observer page](https://github.com/rhannequin/astronoby/wiki/Observer).
+
 ## `#event_on`
 
 The calculator exposes the instance method `#event_on` to compute the twilight times for a given `date` (`Date`) parameter.
