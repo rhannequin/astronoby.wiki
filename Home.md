@@ -43,7 +43,7 @@ observer = Astronoby::Observer.new(
 )
 ```
 
-You can learn more about angles on the [Angle page](https://github.com/rhannequin/astronoby/wiki/Angle).
+You can learn more about angles on the [Angle page](https://github.com/rhannequin/astronoby/wiki/Angle), and about observers on the [Observer page](https://github.com/rhannequin/astronoby/wiki/Observer).
 
 ### Compute the topocentric position of the body as seen from the observer
 
