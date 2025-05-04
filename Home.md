@@ -121,3 +121,32 @@ event.evening_astronomical_twilight_time
 ```
 
 You can learn more about this calculator on the [Twilight times page](https://github.com/rhannequin/astronoby/wiki/Twilight-times).
+
+### Moon phases
+
+You can either get all the major Moon phases that will happen in a month, or get information about the current Moon phase.
+
+```rb
+may_2024_phases = Astronoby::Events::MoonPhases.phases_for(year: 2024, month: 5)
+
+may_2024_phases.each { puts "#{_1.phase}: #{_1.time}" }
+# last_quarter: 2024-05-01 11:27:15 UTC
+# new_moon: 2024-05-08 03:21:56 UTC
+# first_quarter: 2024-05-15 11:48:02 UTC
+# full_moon: 2024-05-23 13:53:12 UTC
+# last_quarter: 2024-05-30 17:12:43 UTC
+```
+
+```rb
+time = Time.utc(2025, 5, 15)
+instant = Astronoby::Instant.from_time(time)
+moon = Astronoby::Moon.new(ephem: ephem, instant: instant)
+
+moon.illuminated_fraction.round(2)
+# => 0.15
+
+moon.current_phase_fraction.round(2)
+# => 0.11
+```
+
+You can learn more about phases on the [Moon phases page](https://github.com/rhannequin/astronoby/wiki/Moon-phases).
