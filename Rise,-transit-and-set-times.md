@@ -11,7 +11,7 @@ It takes as key arguments:
 
 You can learn more about [celestial bodies](https://github.com/rhannequin/astronoby/wiki/Celestial-Bodies) and [ephemerides](https://github.com/rhannequin/astronoby/wiki/Ephem).
 
-```
+```rb
 ephem = Astronoby::Ephem.load("inpop19a.bsp")
 
 observer = Astronoby::Observer.new(
@@ -26,6 +26,8 @@ calculator = Astronoby::RiseTransitSetCalculator.new(
   ephem: ephem
 )
 ```
+
+You can learn more about observers on the [Observer page](https://github.com/rhannequin/astronoby/wiki/Observer).
 
 ## `#events_between`
 
