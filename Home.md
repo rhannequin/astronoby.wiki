@@ -90,3 +90,34 @@ events.setting_times
 ```
 
 You can learn more about this calculator on the [Rise, transit and setting times page](https://github.com/rhannequin/astronoby/wiki/Rise,-transit-and-set-times).
+
+### Get the twilight times of the day
+
+```rb
+calculator = Astronoby::TwilightCalculator.new(
+  observer: observer,
+  ephem: ephem
+)
+
+event = calculator.event_on(Date.new(2025, 5, 1))
+
+event.morning_astronomical_twilight_time
+# => 2025-05-01 02:17:28 UTC
+
+event.morning_nautical_twilight_time
+# => 2025-05-01 03:10:17 UTC
+
+event.morning_civil_twilight_time
+# => 2025-05-01 03:55:17 UTC
+
+event.evening_civil_twilight_time
+# => 2025-05-01 19:40:12 UTC
+
+event.evening_nautical_twilight_time
+# => 2025-05-01 20:25:12 UTC
+
+event.evening_astronomical_twilight_time
+# => 2025-05-01 21:18:01 UTC
+```
+
+You can learn more about this calculator on the [Twilight times page](https://github.com/rhannequin/astronoby/wiki/Twilight-times).
