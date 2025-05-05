@@ -19,7 +19,7 @@ You can download any `.bsp` file. For the moment, Astronoby only supports the pl
 If you already know the ephemeris you want to use, you can use `Ephem` to download and store it for you:
 
 ```rb
-Ephem::IO::Download.call(name: "de421.bsp", target: "tmp/de421.bsp")
+Astronoby::Ephem.download(name: "de421.bsp", target: "tmp/de421.bsp")
 ```
 
 ## Load an ephemeris
