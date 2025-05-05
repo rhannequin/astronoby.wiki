@@ -48,7 +48,7 @@ You can learn more about angles on the [Angle page](https://github.com/rhannequi
 ### Compute the topocentric position of the body as seen from the observer
 
 ```rb
-topocentric = observer.observe(jupiter)
+topocentric = jupiter.observed_by(observer)
 ```
 
 You can learn more about reference frames and positions on the [Reference Frames page](https://github.com/rhannequin/astronoby/wiki/Reference-Frames).
