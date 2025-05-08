@@ -150,3 +150,22 @@ moon.current_phase_fraction.round(2)
 ```
 
 You can learn more about phases on the [Moon phases page](https://github.com/rhannequin/astronoby/wiki/Moon-phases).
+
+### Equinox and solstice times
+
+```rb
+
+Astronoby::EquinoxSolstice.march_equinox(2025, ephem)
+# => 2025-03-20 09:01:29 UTC
+
+Astronoby::EquinoxSolstice.june_solstice(2025, ephem)
+# => 2025-06-21 02:42:19 UTC
+
+Astronoby::EquinoxSolstice.september_equinox(2025, ephem)
+# => 2025-09-22 18:19:22 UTC
+
+Astronoby::EquinoxSolstice.december_solstice(2025, ephem)
+# => 2025-12-21 15:03:03 UTC
+```
+
+You can learn more about equinoxes and solstices on the [Equinoxe and solstice times page](https://github.com/rhannequin/astronoby/wiki/Equinoxe-and-solstice-times).
