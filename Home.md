@@ -8,7 +8,7 @@ You only need to run this once, it will download and store an ephemeris on your 
 Ephem::IO::Download.call(name: "de421.bsp", target: "tmp/de421.bsp")
 ```
 
-You can learn more about ephemerides on the [Ephem page](https://github.com/rhannequin/astronoby/wiki/Ephem).
+Ephemerides can be large files, but Astronoby provides a tool to drastically reduce the size to your needs. You can learn more about ephemerides on the [Ephem page](https://github.com/rhannequin/astronoby/wiki/Ephem).
 
 ### Load an ephemeris
 
