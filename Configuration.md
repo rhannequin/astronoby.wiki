@@ -57,3 +57,19 @@ Astronoby.cache_precision(:geometric, 5)
 ```
 
 All geometric positions of the same celestial body withing 0.86 seconds will be rounded and cached.
+
+## Cache size
+
+Cache has limited and configurable capacity, set by default to 10,000 stored items. This value can be changed to any positive number.
+
+```rb
+Astronoby.configuration.cache_enabled = true
+
+Astronoby.cache.max_size
+# => 10000
+
+Astronoby.cache.max_size = 1000000
+
+Astronoby.cache.max_size
+# => 1000000
+```
