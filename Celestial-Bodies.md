@@ -25,3 +25,55 @@ Each of these bodies also provide their own equatorial radius (`Astronoby::Dista
 Astronoby::Venus::EQUATORIAL_RADIUS.meters
 # => 6051800
 ```
+
+## Attributes of planets
+
+For all Solar System bodies, except the Sun and the Earth, the following attributes are available. Note that dynamic values accessible through instance methods, while absolute values are accessible through class methods.
+
+### `#constellation`
+
+Constallation where the body appears in the sky as seen from Earth. Returns a `Astronoby::Constellation` object.
+
+```rb
+venus.constellation.name
+# => "Cancer"
+
+venus.constellation.abbreviation
+# => "Cnc"
+```
+
+### `#phase_angle`
+
+"Sun-object-Earth" angle. Returns a `Astronoby::Angle` object.
+
+```rb
+venus.phase_angle.degrees.round
+# => 40
+```
+
+### `#illuminated_fraction`
+
+Fraction of the object's disk illuminated as seen from Earth. Returns a `Float` between `0` and `1`.
+
+```rb
+venus.illuminated_fraction.round(2)
+# => 0.88
+```
+
+### `#apparent_magnitude`
+
+Apparent brightness of the body. Returns a `Float`.
+
+```rb
+venus.apparent_magnitude.round(2)
+# => -3.89
+```
+
+### `::absolute_magnitude`
+
+Absolute brightness of the body. Returns a `Float`.
+
+```rb
+Astronoby::Venus.absolute_magnitude
+# => -4.384
+```
