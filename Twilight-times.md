@@ -35,17 +35,40 @@ calculator = Astronoby::TwilightCalculator.new(
 
 You can learn more about observers on the [Observer page](https://github.com/rhannequin/astronoby/wiki/Observer).
 
+## `events_between`
+
+This is the main method of the calculator, it provides all the twilight times that will happen between two times.
+
+It returns a `Astronoby::TwilightEvents` object which exposes the 6 following instance methods:
+* `#morning_astronomical_twilight_times`: when the rising Sun reaches 18° below the horizon
+* `#morning_nautical_twilight_times`: when the rising Sun reaches 12° below the horizon
+* `#morning_civil_twilight_times`: when the rising Sun reaches 6° below the horizon
+* `#evening_civil_twilight_times`: when the setting Sun reaches 6° below the horizon
+* `#evening_nautical_twilight_times`: when the setting Sun reaches 12° below the horizon
+* `#evening_astronomical_twilight_times`: when the setting Sun reaches 18° below the horizon
+
+```rb
+events = calculator.events_between(
+  Time.utc(2025, 8, 1),
+  Time.utc(2025, 8, 8)
+)
+
+events.morning_civil_twilight_times
+# =>
+# [2025-08-01 02:29:17 UTC,
+#  2025-08-02 02:30:21 UTC,
+#  2025-08-03 02:31:26 UTC,
+#  2025-08-04 02:32:30 UTC,
+#  2025-08-05 02:33:35 UTC,
+#  2025-08-06 02:34:40 UTC,
+#  2025-08-07 02:35:45 UTC]
+```
+
 ## `#event_on`
 
 The calculator exposes the instance method `#event_on` to compute the twilight times for a given `date` (`Date`) parameter.
 
-It returns a `Astronoby::TwilightEvent` object which exposes the 6 following instance methods:
-* `#morning_astronomical_twilight_time`: when the rising Sun reaches 18° below the horizon
-* `#morning_nautical_twilight_time`: when the rising Sun reaches 12° below the horizon
-* `#morning_civil_twilight_time`: when the rising Sun reaches 6° below the horizon
-* `#evening_civil_twilight_time`: when the setting Sun reaches 6° below the horizon
-* `#evening_nautical_twilight_time`: when the setting Sun reaches 12° below the horizon
-* `#evening_astronomical_twilight_time`: when the setting Sun reaches 18° below the horizon
+It returns a `Astronoby::TwilightEvent` object which exposes the 6 following instance methods: `#morning_astronomical_twilight_time`, `#morning_nautical_twilight_time`, `#morning_civil_twilight_time`, `#evening_civil_twilight_time`, `#evening_nautical_twilight_time` and `#evening_astronomical_twilight_time`.
 
 ```rb
 event = calculator.event_on(Date.new(2025, 5, 1))
